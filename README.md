@@ -1,8 +1,8 @@
-# Cabeleleila Leila ✂️
+# Cabeleleila Leila
 
 Sistema web de agendamento e gerenciamento de serviços para salão de beleza, desenvolvido para facilitar a marcação de atendimentos pelos clientes e a administração do estabelecimento.
 
-## 📌 Sobre o projeto
+## Sobre o projeto
 
 O Cabeleleila Leila é uma aplicação web que permite aos clientes consultar serviços, selecionar procedimentos e realizar agendamentos online.
 
@@ -13,9 +13,9 @@ O sistema possui dois perfis de acesso:
 
 > **Organização:** este repositório reúne o backend em Spring Boot (`cabeleleila-backend/`), o frontend em Next.js (`cabeleleila-frontend/`), os scripts/diagrama do banco de dados (`database/`) e a documentação (`docs/`), integrados por meio de uma API REST.
 
-## 🚀 Funcionalidades
+## Funcionalidades
 
-### 👤 Área do cliente
+### Área do cliente
 
 - Cadastro e autenticação de usuários via sessão HTTP.
 - Visualização dos serviços disponíveis.
@@ -26,7 +26,7 @@ O sistema possui dois perfis de acesso:
 - Consulta do histórico de atendimentos concluídos.
 - Alteração de data e horário do próprio agendamento, respeitando a antecedência mínima de 48 horas.
 
-### ⚙️ Área administrativa
+### Área administrativa
 
 - Acesso exclusivo do administrador (com login separado em `/api/users/admin/login`).
 - Visualização do relatório semanal com faturamento, quantidade de agendamentos, serviços realizados e serviço mais utilizado.
@@ -36,7 +36,7 @@ O sistema possui dois perfis de acesso:
 - Alteração de datas e horários dos agendamentos dos clientes sem a trava de 48 horas.
 - Visualização em calendário administrativo.
 
-## 🛠️ Tecnologias utilizadas
+## Tecnologias utilizadas
 
 ### Backend (`cabeleleila-backend/`)
 
@@ -68,7 +68,7 @@ O sistema possui dois perfis de acesso:
 - Git e GitHub
 - IntelliJ IDEA
 
-## 🧱 Arquitetura
+## Arquitetura
 
 A aplicação possui frontend e backend separados, integrados por meio de uma API REST com autenticação baseada em sessão e cookies (`credentials: "include"`).
 
@@ -80,7 +80,7 @@ O backend utiliza uma organização baseada em camadas:
 - **Controller (`controller/`):** endpoints REST sob `/api/**`.
 - **Config (`config/`):** configuração de segurança/CORS (`SecurityConfig`), inicialização do administrador (`AdminInitializer`) e ajustes de constraints (`SchemaConstraintFixer`).
 
-## 🗄️ Banco de dados
+## Banco de dados
 
 O sistema utiliza MySQL com mapeamento objeto-relacional via Spring Data JPA e Hibernate (`spring.jpa.hibernate.ddl-auto=update`).
 
@@ -93,7 +93,7 @@ Principais entidades:
 
 Os scripts SQL e o diagrama do banco estão disponíveis na pasta `database/`.
 
-## 🖥️ Telas do sistema
+## Telas do sistema
 
 As capturas de tela da aplicação podem ser organizadas em `docs/images/`.
 
@@ -112,7 +112,7 @@ As capturas de tela da aplicação podem ser organizadas em `docs/images/`.
 - Clientes / agendamentos (`/admin/clientes`).
 - Calendário (`/admin/calendario`).
 
-## 📂 Estrutura do projeto
+## Estrutura do projeto
 
 ```text
 Projeto-cabeleleila/
@@ -255,7 +255,3 @@ npm run lint
 - [Script SQL (estrutura)](database/cabeleleilaDB%20-%20estrutura.sql)
 - [Script SQL (estrutura com dados)](database/cabeleleilaDB%20-%20estrutura%20com%20dados.sql)
 - [Diagrama do banco de dados](database/cabeleleila@localhost.png)
-
-## 👨‍💻 Desenvolvimento
-
-Projeto desenvolvido como parte de uma avaliação técnica, com foco em desenvolvimento web, integração entre frontend e backend, modelagem de banco de dados e implementação de regras de negócio.
