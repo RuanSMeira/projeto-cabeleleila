@@ -247,7 +247,7 @@ npm run lint
 - Todas as rotas protegidas utilizam cookie de sessão emitido pelo Spring Security após o login (`/api/users/login` ou `/api/users/admin/login`).
 
 ## Documentação complementar
-
+- [Prints da tela](docs/images)
 - [Regras de negócio](docs/regras-de-negocio.md)
 - [Documentação específica do frontend](cabeleleila-frontend/README.md)
 - [Script SQL (estrutura)](database/cabeleleilaDB%20-%20estrutura.sql)
