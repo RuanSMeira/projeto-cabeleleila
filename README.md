@@ -210,14 +210,6 @@ cd cabeleleila-frontend
 npm install
 ```
 
-*(Opcional)* Crie o arquivo `.env.local` em `cabeleleila-frontend/` caso a API não esteja na porta padrão `8080`:
-
-```env
-NEXT_PUBLIC_API_URL=http://localhost:8080
-```
-
-> Se `NEXT_PUBLIC_API_URL` não for definida, o frontend usa automaticamente `http://<hostname>:8080` no navegador.
-
 #### Executar em desenvolvimento
 
 ```bash
@@ -247,7 +239,7 @@ npm run lint
 - Todas as rotas protegidas utilizam cookie de sessão emitido pelo Spring Security após o login (`/api/users/login` ou `/api/users/admin/login`).
 
 ## Documentação complementar
-- [Prints da tela](docs/images)
+- [Prints das telas](docs/images)
 - [Regras de negócio](docs/regras-de-negocio.md)
 - [Documentação específica do frontend](cabeleleila-frontend/README.md)
 - [Script SQL (estrutura)](database/cabeleleilaDB%20-%20estrutura.sql)
