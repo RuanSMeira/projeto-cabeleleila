@@ -1,0 +1,18 @@
+﻿$kind: http-request
+name: Alterar status (admin)
+method: PATCH
+url: '{{baseUrl}}/api/admin/agendamentos/{{agendamentoId}}/status'
+order: 10000
+headers:
+  Content-Type: application/json
+body:
+  type: json
+  content: |-
+    {
+      "status": "CONFIRMADO"
+    }
+scripts:
+  - type: afterResponse
+    language: text/javascript
+    code: |-
+      pm.test('Status 200', () => pm.response.to.have.status(200));

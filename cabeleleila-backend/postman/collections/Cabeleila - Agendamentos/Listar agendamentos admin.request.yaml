@@ -1,0 +1,11 @@
+﻿$kind: http-request
+name: Listar agendamentos (admin)
+method: GET
+url: '{{baseUrl}}/api/admin/agendamentos'
+order: 8000
+scripts:
+  - type: afterResponse
+    language: text/javascript
+    code: |-
+      pm.test('Status 200', () => pm.response.to.have.status(200));
+      pm.test('Retorna uma lista', () => pm.expect(pm.response.json()).to.be.an('array'));

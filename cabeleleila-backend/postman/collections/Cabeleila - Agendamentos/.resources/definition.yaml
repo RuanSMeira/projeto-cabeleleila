@@ -1,0 +1,13 @@
+﻿$kind: collection
+name: Cabeleila - Agendamentos
+variables:
+  - key: baseUrl
+    value: 'http://localhost:8080'
+  - key: usuarioId
+    value: '1'
+  - key: servicoId
+    value: '1'
+  - key: agendamentoId
+    value: '1'
+  - key: data
+    value: '2027-01-15'

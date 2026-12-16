@@ -1,0 +1,10 @@
+﻿$kind: http-request
+name: Buscar meu agendamento por id
+method: GET
+url: '{{baseUrl}}/api/agendamentos/meus/{{agendamentoId}}'
+order: 5000
+scripts:
+  - type: afterResponse
+    language: text/javascript
+    code: |-
+      pm.test('Status 200', () => pm.response.to.have.status(200));

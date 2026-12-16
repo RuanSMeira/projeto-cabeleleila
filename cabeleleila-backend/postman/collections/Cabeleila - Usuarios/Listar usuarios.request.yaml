@@ -1,0 +1,7 @@
+$kind: http-request
+method: GET
+url: "{{baseUrl}}/api/users"
+body:
+  type: json
+  content: ""
+order: 4000

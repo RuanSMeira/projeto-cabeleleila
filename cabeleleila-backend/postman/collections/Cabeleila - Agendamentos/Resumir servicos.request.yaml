@@ -1,0 +1,18 @@
+﻿$kind: http-request
+name: Resumir servicos do agendamento
+method: POST
+url: '{{baseUrl}}/api/agendamentos/resumo'
+order: 1000
+headers:
+  Content-Type: application/json
+body:
+  type: json
+  content: |-
+    {
+      "servicosIds": [{{servicoId}}]
+    }
+scripts:
+  - type: afterResponse
+    language: text/javascript
+    code: |-
+      pm.test('Status 200', () => pm.response.to.have.status(200));

@@ -1,0 +1,27 @@
+$kind: http-request
+name: Atualizar servico
+method: PUT
+url: '{{baseUrl}}/api/servicos/{{servicoId}}'
+order: 4000
+headers:
+  Content-Type: application/json
+body:
+  type: json
+  content: |-
+    {
+      "nome": "Corte feminino premium",
+      "descricao": "Corte, hidratacao e finalizacao",
+      "preco": 120.00,
+      "duracao": 90
+    }
+scripts:
+  - type: afterResponse
+    language: text/javascript
+    code: |-
+      pm.test('Status 200', () => pm.response.to.have.status(200));
+      pm.test('Dados atualizados', () => {
+        const json = pm.response.json();
+        pm.expect(json.nome).to.eql('Corte feminino premium');
+        pm.expect(json.preco).to.eql(120);
+        pm.expect(json.duracao).to.eql(90);
+      });

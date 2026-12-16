@@ -1,0 +1,19 @@
+﻿$kind: http-request
+name: Alterar data do agendamento
+method: PATCH
+url: '{{baseUrl}}/api/agendamentos/{{agendamentoId}}/data'
+order: 7000
+headers:
+  Content-Type: application/json
+body:
+  type: json
+  content: |-
+    {
+      "data": "{{data}}",
+      "hora": "11:00"
+    }
+scripts:
+  - type: afterResponse
+    language: text/javascript
+    code: |-
+      pm.test('Status 200', () => pm.response.to.have.status(200));

@@ -1,0 +1,10 @@
+﻿$kind: http-request
+name: Buscar agendamento (admin)
+method: GET
+url: '{{baseUrl}}/api/admin/agendamentos/{{agendamentoId}}'
+order: 9000
+scripts:
+  - type: afterResponse
+    language: text/javascript
+    code: |-
+      pm.test('Status 200', () => pm.response.to.have.status(200));

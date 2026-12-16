@@ -1,0 +1,13 @@
+$kind: http-request
+method: POST
+url: "{{baseUrl}}/api/users/admin/login"
+order: 3000
+headers:
+  Content-Type: application/json
+body:
+  type: json
+  content: |-
+    {
+      "email": "admin@cabeleleila.com",
+      "password": "leila123"
+    }

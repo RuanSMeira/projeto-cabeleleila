@@ -1,0 +1,15 @@
+$kind: http-request
+method: POST
+url: '{{baseUrl}}/api/users/cadastro'
+order: 1000
+headers:
+  Content-Type: application/json
+body:
+  type: json
+  content: |-
+    {
+      "nome": "Maria Teste",
+      "email": "maria.teste@email.com",
+      "senha": "Senha@123",
+      "telefone": "11999999999"
+    }

@@ -1,0 +1,24 @@
+﻿$kind: http-request
+name: Criar agendamento
+method: POST
+url: '{{baseUrl}}/api/agendamentos'
+order: 2000
+headers:
+  Content-Type: application/json
+body:
+  type: json
+  content: |-
+    {
+      "usuarioId": {{usuarioId}},
+      "servicosIds": [{{servicoId}}],
+      "data": "{{data}}",
+      "hora": "10:00"
+    }
+scripts:
+  - type: afterResponse
+    language: text/javascript
+    code: |-
+      pm.test('Status 201', () => pm.response.to.have.status(201));
+      const json = pm.response.json();
+      pm.test('Agendamento criado', () => pm.expect(json).to.have.property('id'));
+      if (json.id) pm.collectionVariables.set('agendamentoId', json.id);

@@ -1,0 +1,27 @@
+$kind: http-request
+name: Criar servico
+method: POST
+url: '{{baseUrl}}/api/servicos'
+order: 2000
+headers:
+  Content-Type: application/json
+body:
+  type: json
+  content: |-
+    {
+      "nome": "Corte feminino",
+      "descricao": "Corte e finalizacao",
+      "preco": 80.50,
+      "duracao": 60
+    }
+scripts:
+  - type: afterResponse
+    language: text/javascript
+    code: |-
+      pm.test('Status 201', () => pm.response.to.have.status(201));
+      const json = pm.response.json();
+      pm.test('Possui id e nome', () => {
+        pm.expect(json).to.have.property('id');
+        pm.expect(json.nome).to.eql('Corte feminino');
+      });
+      pm.collectionVariables.set('servicoId', json.id);
