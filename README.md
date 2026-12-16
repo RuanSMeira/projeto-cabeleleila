@@ -164,27 +164,25 @@ spring.datasource.url=jdbc:mysql://localhost:3306/cabeleleila?createDatabaseIfNo
 
 Ou seja, o banco `cabeleleila` é criado automaticamente ao iniciar o backend (desde que o MySQL esteja ativo e o usuário informado tenha permissão). Caso prefira popular estrutura e dados iniciais manualmente, utilize os scripts em `database/`.
 
-### 3. Como rodar o backend (`cabeleleila-backend/`)
+## Rodar/conectar o backend
 
-O backend lê as credenciais do banco e do administrador inicial por variáveis de ambiente (copie `cabeleleila-backend/.env.example` para `cabeleleila-backend/.env` e preencha os valores):
+```bat
+cd /d "cabeleleila-backend"
+```
 
-- `DB_USERNAME`: usuário do MySQL
-- `DB_PASSWORD`: senha do MySQL
-- `ADMIN_EMAIL`: e-mail do usuário administrador criado na primeira execução (`AdminInitializer`)
-- `ADMIN_PASSWORD`: senha do usuário administrador
+Configure as variáveis de ambiente necessárias para a conexão com o banco de dados e para a conta administrativa:
 
-> **Importante:** o `pom.xml` não usa biblioteca para carregar arquivos `.env` automaticamente ao rodar via terminal. Por isso, carregue as variáveis do arquivo `cabeleleila-backend/.env` no ambiente antes de executar o Maven Wrapper (ou configure-as na Run Configuration da sua IDE).
+```bat
+set "DB_USERNAME=root"
+set "DB_PASSWORD=sua_senha"
+set "ADMIN_EMAIL=seu_email"
+set "ADMIN_PASSWORD=sua_senha_admin"
+```
 
-#### Windows (PowerShell)
+Em seguida, execute a aplicação Spring Boot:
 
-```powershell
-cd cabeleleila-backend
-Get-Content .env | ForEach-Object {
-    if ($_ -match '^([^#=]+)=(.*)$') {
-        [Environment]::SetEnvironmentVariable($matches[1].Trim(), $matches[2].Trim(), "Process")
-    }
-}
-.\mvnw.cmd spring-boot:run
+```bat
+mvnw spring-boot:run
 ```
 
 #### Git Bash / Linux / macOS
