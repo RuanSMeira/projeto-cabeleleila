@@ -146,7 +146,7 @@ Projeto-cabeleleila/
 └── README.md
 ```
 
-## ▶️ Como executar o projeto
+## Como executar o projeto
 
 ### 1. Pré-requisitos
 
@@ -243,12 +243,12 @@ npm run start
 npm run lint
 ```
 
-## 🔌 Integração entre frontend e backend
+## Integração entre frontend e backend
 
 - O backend aceita CORS com credenciais (`allowCredentials = true`) para as origens configuradas em `app.cors.allowed-origins` (por padrão: `http://localhost:3000`, `http://127.0.0.1:3000` e `http://54.232.189.113:3000`).
 - Todas as rotas protegidas utilizam cookie de sessão emitido pelo Spring Security após o login (`/api/users/login` ou `/api/users/admin/login`).
 
-## 📚 Documentação complementar
+## Documentação complementar
 
 - [Regras de negócio](docs/regras-de-negocio.md)
 - [Documentação específica do frontend](cabeleleila-frontend/README.md)
